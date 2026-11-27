@@ -1,0 +1,67 @@
+/* Active menu item = the page the user is on: bold, and a gold underline (desktop) / gold bar (mobile).
+   On a web server the mirrored stylesheet already does this. The double-click copy (offline/)
+   marks the item with data-offline-active, styled here. */
+header nav.xl\:block > ul > li > a[data-offline-active],
+header nav.xl\:block > ul > li > button[data-offline-active] {
+  font-weight: 700;
+  color: #102d24;
+  position: relative;
+}
+header nav.xl\:block > ul > li > a[data-offline-active]::after,
+header nav.xl\:block > ul > li > button[data-offline-active]::after {
+  content: "";
+  position: absolute;
+  left: 4px; right: 4px; bottom: 4px;
+  height: 2px;
+  background: #c8a45c;
+}
+header nav:not(.xl\:block) a[data-offline-active] {
+  font-weight: 700;
+  color: #102d24;
+  box-shadow: inset 3px 0 0 #c8a45c;
+}
+[dir="rtl"] header nav:not(.xl\:block) a[data-offline-active] { box-shadow: inset -3px 0 0 #c8a45c; }
+
+/* Language button (اردو / English) sits right beside "Donate Now" in the header, at every width.
+   The original only shows it there between 640px and 768px and otherwise in the dark top bar. */
+a[hreflang]:not(header a) { display: none !important; }              /* the one in the dark top bar */
+header .container-site > div > a[hreflang] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid rgba(16, 45, 36, .28);
+  border-radius: 9999px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  color: #102d24;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+header .container-site > div > a[hreflang]:hover {
+  background: #102d24;
+  border-color: #102d24;
+  color: #f7f4eb;
+  text-decoration: none;
+}
+
+/* Small-screen fixes on top of the mirrored stylesheet. */
+html, body { overflow-x: clip; }
+
+@media (max-width: 520px) {
+  header .container-site { gap: .5rem; }
+  /* logo may shrink and wrap instead of pushing the buttons off-screen */
+  header .container-site > a[aria-label$=", home"] { flex-shrink: 1; min-width: 0; gap: .5rem; }
+  header .container-site > a[aria-label$=", home"] img { width: 36px; height: 36px; flex: none; }
+  header .container-site > a[aria-label$=", home"] span { font-size: 15px; min-width: 0; }
+  /* right-hand group: donate + menu */
+  header .container-site > div { flex: none; gap: .375rem; }
+  header .container-site > div a { padding-inline: .75rem; white-space: nowrap; }
+  header .container-site > div > a[hreflang] { min-height: 44px; padding: 0 12px; font-size: 15px; }
+}
+@media (max-width: 360px) {
+  header .container-site > a[aria-label$=", home"] span { font-size: 14px; }
+}
